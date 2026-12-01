@@ -1,0 +1,32 @@
+tts:
+  engine: "kokoro"
+  lang_code: "a"
+  voice: "am_michael"
+  speed: 0.96
+  sentence_pause_ms: 360
+  dramatic_pause_ms: 620
+  chapter_pause_ms: 950
+
+loudness:
+  target_lufs: -14.0
+  true_peak_db: -1.5
+  lra: 7.0
+
+music:
+  default_volume_db: -14.0
+  duck_threshold: 0.018
+  duck_ratio: 6.0
+  duck_attack_ms: 60
+  duck_release_ms: 420
+  beat_snap_window_ms: 180
+  allowed_licenses:
+    - "YT_AUDIO_LIBRARY"
+    - "CC0"
+    - "PIXABAY_ROYALTY_FREE"
+
+sfx:
+  max_sfx_per_10s: 7
+  default_gain_db: -9.0
+  allowed_licenses:
+    - "CC0"
+    - "Creative Commons 0"

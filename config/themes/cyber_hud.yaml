@@ -1,0 +1,73 @@
+name: "cyber_hud"
+mode: "dark"
+
+palette:
+  bg_primary: "#040914"
+  bg_secondary: "#0A1428"
+  bg_card: "rgba(7, 16, 36, 0.84)"
+  accent_gold: "#00F0FF"
+  accent_red: "#8B5CF6"
+  accent_cyan: "#10B981"
+  text_primary: "#F0F9FF"
+  text_muted: "#94A3B8"
+  paper_cream: "#0B152B"
+  paper_ink: "#E2E8F0"
+
+typography:
+  display_font: "Inter"
+  headline_font: "Inter"
+  body_font: "Inter"
+  serif_doc_font: "Inter"
+
+post_grade:
+  vignette_strength: 0.24
+  film_grain_amount: 0.02
+  contrast: 1.07
+  saturation: 1.04
+  gamma_r: 0.98
+  gamma_b: 1.03
+
+safe_zones:
+  long_form:
+    subtitle_bottom_pct: 6
+    hud_margin_pct: 5
+  shorts:
+    top_pct: 14
+    bottom_pct: 22
+    right_pct: 15
+    left_pct: 6
+
+audio_overrides:
+  voice: "am_adam"
+  speed: 1.05
+  sentence_pause_ms: 240
+  dramatic_pause_ms: 420
+  music_mood: "cyber_synth"
+  music_volume_db: -14.5
+  sfx_map:
+    ChapterCard3D: "data_blip"
+    DepthParallax3D: "air_whoosh"
+    PhotoMontage3D: "camera_shutter"
+    DocumentHighlight3D: "data_blip"
+    ChartOrbit3D: "ticker_rise"
+    MapFlyover3D: "whoosh_deep"
+    BrollHUDComposite: "ui_pop"
+    KineticQuote3D: "data_blip"
+    SplitComparison3D: "whoosh_deep"
+    TimelineTrack3D: "data_blip"
+    NetworkNodes3D: "data_blip"
+    SpotlightStat3D: "ticker_rise"
+    InfographicBoard3D: "data_blip"
+    NewspaperBrief3D: "ui_pop"
+    SceneDiagram3D: "data_blip"
+    ARollCutoutHook: "sub_boom"
+    ARollPunchHUD: "data_blip"
+
+director_profile:
+  tone: "cyber_analytical"
+  shot_min_sec: 2.8
+  shot_max_sec: 5.5
+  accent_palette:
+    - "#00F0FF"
+    - "#10B981"
+    - "#8B5CF6"

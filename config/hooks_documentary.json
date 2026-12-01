@@ -1,0 +1,362 @@
+{
+ "version": "2.0",
+ "note": "28 hook formulas (21 YouTube creator formulas + 7 documentary-native formulas).",
+ "rules": [
+  "Confirm the title promise in the first sentence without giving away the ending.",
+  "Carry ONE sharp idea per opening hook, 9 to 26 words when spoken aloud.",
+  "Anchor to a real date, dollar figure, percentage, place, or concrete turning point.",
+  "Open a curiosity loop before 0:15; never start with channel intros or 'in today's video'."
+ ],
+ "hooks": [
+  {
+   "id": "mystery-paradox",
+   "name": "Mystery Paradox",
+   "category": "documentary",
+   "shape": "State two contradictory verified facts side-by-side so the viewer must learn why.",
+   "example": "On paper the company was worth billions—yet 24 days later it could not cover payroll.",
+   "fails_when": "Both halves are vague adjectives instead of concrete contrasting facts.",
+   "match": [
+    "\\byet\\b",
+    "\\bdespite\\b",
+    "\\bwhile\\b.*\\bactually\\b",
+    "\\bon paper\\b",
+    "\\beven (when|though)\\b"
+   ]
+  },
+  {
+   "id": "consequence-first",
+   "name": "Consequence First",
+   "category": "documentary",
+   "shape": "Start at the dramatic crash, breakthrough, or fallout, then rewind to the trigger.",
+   "example": "Over $47 billion vanished in six weeks because of one overlooked clause in a lease.",
+   "fails_when": "Starts chronologically with founding trivia instead of peak stakes.",
+   "match": [
+    "\\b(vanished|erased|collapsed|wiped|shattered|catapulted|exploded|flipped)\\b",
+    "\\bin (just )?\\d+ (days?|weeks?|months?|hours?|minutes?)\\b",
+    "\\bovernight\\b"
+   ]
+  },
+  {
+   "id": "timeline-reversal",
+   "name": "Timeline Reversal",
+   "category": "documentary",
+   "shape": "Anchor a specific year and an unlikely small moment before massive scale.",
+   "example": "In 1993 inside a roadside diner, three engineers made a $300 bet that rewrote modern computing.",
+   "fails_when": "Reads like a Wikipedia birth/founding bio instead of a high-stakes wager.",
+   "match": [
+    "\\bin (18|19|20)\\d{2}\\b",
+    "\\byears? (before|later|after)\\b",
+    "\\bback in\\b",
+    "\\bon (a|that) (morning|night|day)\\b"
+   ]
+  },
+  {
+   "id": "scale-contrast",
+   "name": "Scale Contrast",
+   "category": "documentary",
+   "shape": "Pit a tiny starting figure or bottleneck directly against a massive endpoint.",
+   "example": "From $40,000 in savings to $5 trillion—one architectural gamble separated winners from casualties.",
+   "fails_when": "Only gives the big number with nothing concrete to measure it against.",
+   "match": [
+    "\\bfrom\\b.*\\bto\\b",
+    "\\b\\$\\d",
+    "\\b\\d+(,\\d{3})+\\b",
+    "\\b(billion|trillion|million)\\b"
+   ]
+  },
+  {
+   "id": "named-turning-point",
+   "name": "Named Turning Point",
+   "category": "documentary",
+   "shape": "Isolate the single decision, memo, prototype, or failure that split history.",
+   "example": "One internal memo leaked on a Friday afternoon—and by Monday the entire valuation collapsed.",
+   "fails_when": "Lists five causes at once instead of spotlighting the hinge.",
+   "match": [
+    "\\bone (single )?(decision|mistake|bet|clause|memo|line|chip|shift)\\b",
+    "\\buntil one\\b",
+    "\\bturning point\\b",
+    "\\beverything changed\\b"
+   ]
+  },
+  {
+   "id": "broken-expectation",
+   "name": "Broken Expectation",
+   "category": "documentary",
+   "shape": "Name what people assume happened, then cut cleanly against it.",
+   "example": "Most people think raw genius wins markets—yet the real trigger was something far simpler.",
+   "fails_when": "Does not reveal a specific mechanism within the next beat.",
+   "match": [
+    "\\b(most people|everyone) (assume|think|believe)\\b",
+    "\\bat first glance\\b",
+    "\\bon the surface\\b",
+    "\\bnot (the|what|why)\\b"
+   ]
+  },
+  {
+   "id": "hidden-cost",
+   "name": "Hidden Cost",
+   "category": "documentary",
+   "shape": "Show the invisible price, trap, or tradeoff built inside a glamorous story.",
+   "example": "Behind every headline record sat a quiet structural flaw nobody on the outside was pricing in.",
+   "fails_when": "Stays abstract without naming the mechanism or victim.",
+   "match": [
+    "\\bbehind\\b",
+    "\\bthe (real |hidden )?(price|cost|trap|flaw|mechanism)\\b",
+    "\\bpaid for\\b",
+    "\\bnobody (noticed|saw|caught)\\b"
+   ]
+  },
+  {
+   "id": "the-statistic",
+   "name": "The Statistic",
+   "shape": "A number the viewer did not know, stated flat, then the consequence.",
+   "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
+   "fails_when": "Dies if the number is vague or unverifiable.",
+   "match": [
+    "\\b\\d+(\\.\\d+)?\\s?%",
+    "\\b\\d+ (out of|in) \\d+\\b",
+    "\\b\\d{2,}(,\\d{3})+\\b"
+   ]
+  },
+  {
+   "id": "someone-elses-result",
+   "name": "Someone Else's Result",
+   "shape": "A named subject's outcome, then the mechanism.",
+   "example": "Nvidia grew from near-bankruptcy to over $130 billion in annual revenue on one bet.",
+   "fails_when": "Do not invent figures.",
+   "match": [
+    "\\bthis (channel|company|founder|creator|team)\\b",
+    "\\bwent from .* to\\b",
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ]
+  },
+  {
+   "id": "the-mistake",
+   "name": "The Mistake",
+   "shape": "Name the error the viewer or subject is making right now.",
+   "example": "Your brain delays hard tasks not from laziness, but from an immediate threat signal.",
+   "fails_when": "Only works if the error is recognizable in one second.",
+   "match": [
+    "\\byou('re| are) (probably |still )?(doing|making)\\b",
+    "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
+    "\\bstop (doing )?\\b"
+   ]
+  },
+  {
+   "id": "contrarian-flip",
+   "name": "Contrarian Flip",
+   "shape": "State the accepted advice, then reject it.",
+   "example": "Everyone says willpower cures procrastination—yet pushing harder actually triggers more avoidance.",
+   "fails_when": "Needs evidence within 15 seconds.",
+   "match": [
+    "\\beveryone (says|thinks|tells you)\\b",
+    "\\bis (actually )?wrong\\b",
+    "\\bnobody (tells|talks about)\\b"
+   ]
+  },
+  {
+   "id": "the-reveal",
+   "name": "The Reveal",
+   "shape": "Promise a specific mechanism or artifact will be shown, then show it.",
+   "example": "Here is the exact chain reaction inside the ledger that triggered a $74 billion collapse.",
+   "fails_when": "Payoff comes too late.",
+   "match": [
+    "\\bI('m| am) going to show you\\b",
+    "\\bhere('s| is) (the|exactly)\\b",
+    "\\bon screen\\b"
+   ]
+  },
+  {
+   "id": "the-superlative",
+   "name": "The Superlative",
+   "shape": "The single fastest, largest, or starkest outlier in a category.",
+   "example": "This became the fastest wipeout in modern corporate history.",
+   "fails_when": "Superlatives must name what benchmark was beaten.",
+   "match": [
+    "\\bthe (best|worst|fastest|easiest|only|largest|first)\\b",
+    "\\bnumber one\\b"
+   ]
+  },
+  {
+   "id": "the-clock",
+   "name": "The Clock",
+   "shape": "Bound the payoff or collapse in time.",
+   "example": "In the next four minutes you will see exactly how one loop traps your attention.",
+   "fails_when": "The timeframe must hold.",
+   "match": [
+    "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
+    "\\bby the end of this video\\b",
+    "\\bunder \\d+\\b"
+   ]
+  },
+  {
+   "id": "i-tried-it",
+   "name": "I Tried It",
+   "shape": "First-person experiment with a stated cost.",
+   "example": "I tested three productivity loops for 30 days to measure which one actually cut avoidance.",
+   "fails_when": "Needs a real stake or measured cost.",
+   "match": [
+    "\\bI (tried|spent|tested|let|gave)\\b",
+    "\\bfor \\d+ (days|weeks|months)\\b",
+    "\\bso you don'?t have to\\b"
+   ]
+  },
+  {
+   "id": "the-question",
+   "name": "The Question",
+   "shape": "Ask the exact paradox the viewer already wonders about.",
+   "example": "Why does your brain delay the exact task you care about most?",
+   "fails_when": "Too generic to trigger curiosity.",
+   "match": [
+    "^(why|how|what|when|should|can|do|does|is)\\b",
+    "\\?\\s*$"
+   ]
+  },
+  {
+   "id": "the-before-after",
+   "name": "Before and After",
+   "shape": "Two states with one dramatic shift between them.",
+   "example": "In 1997 the company used to have thirty days of cash left—before a single architecture shift changed its fate.",
+   "fails_when": "Without concrete contrast.",
+   "match": [
+    "\\bbefore\\b.*\\bafter\\b",
+    "\\bthis was\\b.*\\bthis is\\b",
+    "\\bused to\\b"
+   ]
+  },
+  {
+   "id": "the-teardown",
+   "name": "The Teardown",
+   "shape": "Break apart a real mechanism or dataset in public.",
+   "example": "We broke down every quarterly filing behind the surge to pinpoint what drove the margin spike.",
+   "fails_when": "Lacks concrete scope.",
+   "match": [
+    "\\b(broke|break|breaking) (it )?down\\b",
+    "\\bteardown\\b",
+    "\\banalys(ed|is|e)\\b",
+    "\\bI pulled\\b"
+   ]
+  },
+  {
+   "id": "the-stack",
+   "name": "The Stack",
+   "shape": "Two named forces combining into one disproportionate effect.",
+   "example": "Custom hardware plus parallel software turned graphics chips into AI infrastructure.",
+   "fails_when": "Neither component matters alone.",
+   "match": [
+    "\\b\\w+ (plus|\\+) \\w+\\b",
+    "\\bcombine\\b",
+    "\\btogether\\b"
+   ]
+  },
+  {
+   "id": "the-warning",
+   "name": "The Warning",
+   "shape": "An urgent cost about to hit if ignored.",
+   "example": "Do not launch another project before checking the hidden bottleneck draining half your output.",
+   "fails_when": "Fake urgency.",
+   "match": [
+    "\\bdo not\\b",
+    "\\bdon'?t (upload|post|publish|start)\\b",
+    "\\bbefore you\\b",
+    "\\bstop\\b"
+   ]
+  },
+  {
+   "id": "the-list",
+   "name": "The List",
+   "shape": "Counted mechanisms with the count up front.",
+   "example": "Three structural forces explain how a tiny startup outlasted every incumbent.",
+   "fails_when": "Items overlap.",
+   "match": [
+    "^\\d+ \\w+",
+    "\\b(three|four|five|seven|ten) (forces|mistakes|shifts|reasons|steps)\\b"
+   ]
+  },
+  {
+   "id": "the-receipt",
+   "name": "The Receipt",
+   "shape": "Lead with the primary record or chart, explain second.",
+   "example": "This single chart shows the exact quarter margins tripled while rivals stalled.",
+   "fails_when": "Described artifact with no visual.",
+   "match": [
+    "\\bthis (is|single) (the|chart|record|graph|filing)\\b",
+    "\\bproof\\b",
+    "\\breceipts?\\b"
+   ]
+  },
+  {
+   "id": "the-insider",
+   "name": "The Insider",
+   "shape": "System mechanism hidden below the surface.",
+   "example": "Most observers missed the quiet hardware lock-in buried inside developer tooling.",
+   "fails_when": "Unverified conspiracy tone.",
+   "match": [
+    "\\b(nobody|almost nobody|most observers|most people) (knows?|saw|missed|noticed)\\b",
+    "\\bhidden\\b",
+    "\\bburied\\b"
+   ]
+  },
+  {
+   "id": "the-impossible",
+   "name": "The Impossible Claim",
+   "shape": "State an outcome that sounds impossible, then trace how.",
+   "example": "How a company expanded into a multi-trillion leader without owning a single factory.",
+   "fails_when": "Sounds like clickbait with no mechanism.",
+   "match": [
+    "\\bwithout\\b",
+    "\\bnever\\b",
+    "\\bzero\\b"
+   ]
+  },
+  {
+   "id": "the-comparison",
+   "name": "The Comparison",
+   "shape": "Pit two competing paths or outcomes head to head.",
+   "example": "Two companies entered the same market in 1995—one vanished and one reshaped computing.",
+   "fails_when": "No clear winner or contrast.",
+   "match": [
+    "\\bvs\\.?\\b",
+    "\\bversus\\b",
+    "\\btwo (companies|paths|forces|brains|systems)\\b"
+   ]
+  },
+  {
+   "id": "the-origin",
+   "name": "The Origin",
+   "shape": "Trace a massive modern force back to an unexpected root.",
+   "example": "Every modern AI data center traces back to a 1999 chip built for teenagers playing 3D games.",
+   "fails_when": "Dry biography.",
+   "match": [
+    "\\bevery .* (starts|traces back)\\b",
+    "\\bit all (starts|started|began)\\b",
+    "\\bthe (real )?reason\\b"
+   ]
+  },
+  {
+   "id": "the-deadline",
+   "name": "The Deadline",
+   "shape": "Tie the shift to a critical cutoff or deadline.",
+   "example": "Inside thirty days left on the clock, every assumption had to be rewritten.",
+   "fails_when": "Fake countdown.",
+   "match": [
+    "\\b(this|next) (week|month|year)\\b",
+    "\\bis changing\\b",
+    "\\bno longer\\b",
+    "\\bon the clock\\b"
+   ]
+  },
+  {
+   "id": "the-direct-address",
+   "name": "The Direct Address",
+   "shape": "Speak directly to a specific listener condition.",
+   "example": "If you ever stare at urgent work unable to start, your brain is executing an ancient defense.",
+   "fails_when": "Too broad.",
+   "match": [
+    "^if you\\b",
+    "\\bfor anyone who\\b",
+    "\\byour brain\\b"
+   ]
+  }
+ ]
+}

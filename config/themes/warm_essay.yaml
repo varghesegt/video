@@ -1,0 +1,73 @@
+name: "warm_essay"
+mode: "light"
+
+palette:
+  bg_primary: "#F7F4EC"
+  bg_secondary: "#EFE9DC"
+  bg_card: "rgba(255, 253, 248, 0.90)"
+  accent_gold: "#1D4ED8"
+  accent_red: "#D9534F"
+  accent_cyan: "#0F766E"
+  text_primary: "#18181B"
+  text_muted: "#52525B"
+  paper_cream: "#FFFFFF"
+  paper_ink: "#18181B"
+
+typography:
+  display_font: "Inter"
+  headline_font: "Inter"
+  body_font: "Inter"
+  serif_doc_font: "Georgia"
+
+post_grade:
+  vignette_strength: 0.08
+  film_grain_amount: 0.015
+  contrast: 1.03
+  saturation: 1.02
+  gamma_r: 1.0
+  gamma_b: 1.0
+
+safe_zones:
+  long_form:
+    subtitle_bottom_pct: 6
+    hud_margin_pct: 5
+  shorts:
+    top_pct: 14
+    bottom_pct: 22
+    right_pct: 15
+    left_pct: 6
+
+audio_overrides:
+  voice: "af_heart"
+  speed: 1.02
+  sentence_pause_ms: 280
+  dramatic_pause_ms: 440
+  music_mood: "warm_lofi"
+  music_volume_db: -16.0
+  sfx_map:
+    ChapterCard3D: "air_whoosh"
+    DepthParallax3D: "page_turn"
+    PhotoMontage3D: "page_turn"
+    DocumentHighlight3D: "page_turn"
+    ChartOrbit3D: "marimba_pop"
+    MapFlyover3D: "air_whoosh"
+    BrollHUDComposite: "marimba_pop"
+    KineticQuote3D: "pencil_underline"
+    SplitComparison3D: "page_turn"
+    TimelineTrack3D: "marimba_pop"
+    NetworkNodes3D: "pencil_underline"
+    SpotlightStat3D: "marimba_pop"
+    InfographicBoard3D: "page_turn"
+    NewspaperBrief3D: "pencil_underline"
+    SceneDiagram3D: "marimba_pop"
+    ARollCutoutHook: "air_whoosh"
+    ARollPunchHUD: "marimba_pop"
+
+director_profile:
+  tone: "warm_editorial"
+  shot_min_sec: 4.5
+  shot_max_sec: 7.5
+  accent_palette:
+    - "#1D4ED8"
+    - "#D9534F"
+    - "#0F766E"

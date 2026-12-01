@@ -1,0 +1,73 @@
+name: "noir_mystery"
+mode: "dark"
+
+palette:
+  bg_primary: "#060708"
+  bg_secondary: "#111317"
+  bg_card: "rgba(12, 13, 16, 0.86)"
+  accent_gold: "#D6C7A9"
+  accent_red: "#DC2626"
+  accent_cyan: "#9CA3AF"
+  text_primary: "#F3EFE6"
+  text_muted: "#9CA3AF"
+  paper_cream: "#EAE2D0"
+  paper_ink: "#15171C"
+
+typography:
+  display_font: "Oswald"
+  headline_font: "Oswald"
+  body_font: "Inter"
+  serif_doc_font: "Georgia"
+
+post_grade:
+  vignette_strength: 0.36
+  film_grain_amount: 0.04
+  contrast: 1.08
+  saturation: 0.78
+  gamma_r: 1.01
+  gamma_b: 0.98
+
+safe_zones:
+  long_form:
+    subtitle_bottom_pct: 6
+    hud_margin_pct: 5
+  shorts:
+    top_pct: 14
+    bottom_pct: 22
+    right_pct: 15
+    left_pct: 6
+
+audio_overrides:
+  voice: "bm_george"
+  speed: 0.92
+  sentence_pause_ms: 480
+  dramatic_pause_ms: 720
+  music_mood: "noir_ambient"
+  music_volume_db: -15.5
+  sfx_map:
+    ChapterCard3D: "sub_boom"
+    DepthParallax3D: "camera_shutter"
+    PhotoMontage3D: "camera_shutter"
+    DocumentHighlight3D: "typewriter_click"
+    ChartOrbit3D: "typewriter_click"
+    MapFlyover3D: "whoosh_deep"
+    BrollHUDComposite: "paper_slap"
+    KineticQuote3D: "typewriter_click"
+    SplitComparison3D: "whoosh_deep"
+    TimelineTrack3D: "typewriter_click"
+    NetworkNodes3D: "paper_slap"
+    SpotlightStat3D: "sub_boom"
+    InfographicBoard3D: "typewriter_click"
+    NewspaperBrief3D: "paper_slap"
+    SceneDiagram3D: "typewriter_click"
+    ARollCutoutHook: "sub_boom"
+    ARollPunchHUD: "camera_shutter"
+
+director_profile:
+  tone: "noir_investigative"
+  shot_min_sec: 4.5
+  shot_max_sec: 8.5
+  accent_palette:
+    - "#DC2626"
+    - "#D6C7A9"
+    - "#9CA3AF"

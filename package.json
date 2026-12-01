@@ -1,0 +1,12 @@
+{
+  "name": "cineforge-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "maplibre-gl": "^4.7.1",
+    "playwright": "^1.49.1",
+    "three": "^0.170.0"
+  }
+}

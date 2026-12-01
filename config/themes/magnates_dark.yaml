@@ -1,0 +1,38 @@
+name: "magnates_dark"
+mode: "dark"
+
+palette:
+  bg_primary: "#080A0F"
+  bg_secondary: "#121620"
+  bg_card: "rgba(16, 20, 30, 0.78)"
+  accent_gold: "#F5A623"
+  accent_red: "#E53935"
+  accent_cyan: "#29B6F6"
+  text_primary: "#F5F2EB"
+  text_muted: "#9BA3B4"
+  paper_cream: "#F2EFE9"
+  paper_ink: "#15171C"
+
+typography:
+  display_font: "Bebas Neue"
+  headline_font: "Oswald"
+  body_font: "Inter"
+  serif_doc_font: "Cinzel"
+
+post_grade:
+  vignette_strength: 0.32
+  film_grain_amount: 0.035
+  contrast: 1.06
+  saturation: 0.88
+  gamma_r: 1.01
+  gamma_b: 0.99
+
+safe_zones:
+  long_form:
+    subtitle_bottom_pct: 6
+    hud_margin_pct: 5
+  shorts:
+    top_pct: 14
+    bottom_pct: 22
+    right_pct: 15
+    left_pct: 6

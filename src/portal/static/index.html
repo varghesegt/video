@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineForge Studio Portal</title>
+  <style>
+    :root {
+      --bg: #070A10;
+      --panel: #0E1420;
+      --panel-2: #131B2B;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #F5A623;
+      --cyan: #38BDF8;
+      --green: #10B981;
+      --red: #EF4444;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 18% 12%, #151E32 0%, #070A10 58%);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #D97706);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #090D16; font-size: 16px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot.warn { background: var(--gold); }
+    main {
+      max-width: 1440px; margin: 0 auto; padding: 24px 28px;
+      display: grid; grid-template-columns: 440px 1fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+    h2 { font-size: 16px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg); padding: 5px; border-radius: 12px; border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--panel-2); color: var(--text); border: 1px solid rgba(245,166,35,0.45); }
+    label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin: 14px 0 6px; }
+    input[type="text"], textarea, select {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 76px; }
+    .dropzone {
+      border: 2px dashed rgba(245, 166, 35, 0.45); border-radius: 12px;
+      background: rgba(245, 166, 35, 0.04); padding: 20px; text-align: center;
+      cursor: pointer; transition: 0.18s;
+    }
+    .dropzone.drag { background: rgba(245, 166, 35, 0.12); border-color: var(--gold); }
+    .upload-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-top: 10px; overflow: hidden; display: none; }
+    .upload-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transition: width 0.12s; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .check-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--text); cursor: pointer; }
+    .btn-primary {
+      width: 100%; margin-top: 18px; padding: 14px 18px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #EA580C); color: #090D16;
+      font-weight: 900; font-size: 15px; letter-spacing: 0.03em; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sec {
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-sec:hover { border-color: var(--cyan); }
+    .jobs-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
+    .job-chip {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 7px;
+    }
+    .job-chip.active { border-color: var(--gold); color: var(--text); background: var(--panel-2); }
+    .progress-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+    .prog-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-top: 10px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.3s; }
+    .logs-pre {
+      margin-top: 10px; max-height: 120px; overflow-y: auto;
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px; line-height: 1.45;
+      color: var(--muted); white-space: pre-wrap;
+    }
+    .player-grid { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+    @media (max-width: 820px) { .player-grid { grid-template-columns: 1fr; } }
+    video {
+      width: 100%; max-height: 520px; border-radius: 12px; background: #000;
+      border: 1px solid var(--border);
+    }
+    .thumb-preview { width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .qa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+    .qa-item {
+      border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg);
+      cursor: pointer; transition: 0.15s;
+    }
+    .qa-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .qa-item img { width: 100%; height: 88px; object-fit: cover; display: block; }
+    .qa-item div { padding: 5px 7px; font-size: 11px; font-weight: 700; color: var(--muted); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+    .pack-box {
+      margin-top: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; max-height: 220px; overflow-y: auto; font-size: 12px; line-height: 1.5; color: #CBD5E1; white-space: pre-wrap;
+    }
+    .reprompt-bar { display: none; gap: 8px; margin-top: 12px; align-items: center; }
+    .reprompt-bar.show { display: flex; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-badge">CF</div>
+      <div>
+        <div style="font-weight:900;font-size:17px;letter-spacing:-0.01em;">CineForge Studio Portal</div>
+        <div style="font-size:12px;color:var(--muted);">After Effects &amp; DaVinci Resolve Documentary Automator ($0 Stack)</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div id="llm-pill" class="pill" style="cursor:pointer;" onclick="toggleKeyDrawer()" title="Configure Free Gemini / Pexels / Pixabay Keys"><span class="dot warn"></span><span>Checking LLM...</span></div>
+      <button class="btn-sec" style="padding:6px 11px;font-size:12px;" onclick="toggleKeyDrawer()">Free Keys</button>
+    </div>
+  </header>
+  <div id="keys-drawer" style="display:none;max-width:1360px;margin:14px auto 0;padding:0 24px;">
+    <div class="card" style="padding:16px 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:13px;color:var(--gold);">Free $0 Brain &amp; Stock Keys (.env)</strong>
+        <span style="font-size:11px;color:var(--muted);">Gemini: aistudio.google.com/apikey &bull; Pexels: pexels.com/api &bull; Pixabay: pixabay.com/api/docs</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        <input type="password" id="key-gemini" placeholder="GEMINI_API_KEY (Free AI Director + Vision)" />
+        <input type="password" id="key-pexels" placeholder="PEXELS_API_KEY (Free 9:16 &amp; 16:9 HD B-Roll)" />
+        <input type="password" id="key-pixabay" placeholder="PIXABAY_API_KEY (Extra Stock Footage)" />
+        <button class="btn-primary" style="margin-top:0;padding:10px 14px;" onclick="saveKeys()">Save Keys to .env</button>
+      </div>
+      <div id="keys-msg" style="font-size:12px;color:var(--green);margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Left Brief & Upload Form -->
+    <section class="card">
+      <h2>New Production</h2>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-aroll" onclick="setMode('aroll_clip')">Edit My Video Clip</button>
+        <button class="tab-btn" id="tab-script" onclick="setMode('script_doc')">Title + Script Video</button>
+      </div>
+
+      <div id="upload-section">
+        <label>1. Upload Raw Video (.mp4 / .mov / .mkv)</label>
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+          <div style="font-weight:800;font-size:14px;">Drop your phone clip here or click to browse</div>
+          <div id="upload-status" style="font-size:12px;color:var(--muted);margin-top:5px;">Dead air &amp; stumbles removed automatically + graphics &amp; B-roll synced</div>
+          <div class="upload-bar" id="upload-bar"><div class="upload-fill" id="upload-fill"></div></div>
+        </div>
+        <input type="file" id="file-input" accept="video/*" style="display:none;" />
+      </div>
+
+      <label>Video Title *</label>
+      <input type="text" id="in-title" placeholder="e.g., How DMart Makes Profit" />
+
+      <label>Details / Key Angles / Facts</label>
+      <textarea id="in-desc" placeholder="Describe what should be highlighted (e.g., low margins, high inventory turnover, owned real estate, key stats)..."></textarea>
+
+      <label id="script-lbl">Context Notes / Terms for Whisper (Optional)</label>
+      <textarea id="in-script" placeholder="Add brand names, numbers, or in Script Mode paste your full draft script..."></textarea>
+
+      <div class="row2">
+        <div>
+          <label>Format</label>
+          <select id="in-format">
+            <option value="short_form">9:16 Reels + 4K YouTube Shorts</option>
+            <option value="long_form">16:9 4K UHD Documentary</option>
+          </select>
+        </div>
+        <div>
+          <label>Visual Theme</label>
+          <select id="in-style">
+            <option value="magnates_dark">Magnates Dark (Bold Gold)</option>
+            <option value="warm_essay">Warm Essay (Vox / Ali)</option>
+            <option value="cyber_hud">Cyber HUD (Cyan Tech)</option>
+            <option value="noir_mystery">Noir Mystery (Crimson)</option>
+            <option value="auto">Auto-Detect from Topic</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="in-fb" checked />
+        <span>Also export <strong>1080×1350 (4:5)</strong> Facebook / Instagram Feed MP4</span>
+      </label>
+
+      <button class="btn-primary" id="btn-submit" onclick="submitJob()">Generate High-Retention Video</button>
+      <div id="form-err" style="color:var(--red);font-size:12px;margin-top:8px;"></div>
+    </section>
+
+    <!-- Right Preview & Downloads Workbench -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">Studio Monitor &amp; Exports</h2>
+        <button class="btn-sec" onclick="refreshJobs()">Refresh</button>
+      </div>
+      <div class="jobs-strip" id="jobs-strip"></div>
+
+      <div class="progress-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div id="cur-title" style="font-weight:800;font-size:15px;">Select or start a project</div>
+            <div id="cur-stage" style="font-size:12px;color:var(--cyan);margin-top:2px;">Waiting...</div>
+          </div>
+          <div id="qa-badges" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        <pre class="logs-pre" id="logs-pre"></pre>
+      </div>
+
+      <div class="player-grid" id="player-area" style="display:none;">
+        <div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;" id="video-tabs"></div>
+          <video id="video-player" controls playsinline></video>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;" id="dl-links"></div>
+
+          <div class="qa-grid" id="qa-grid"></div>
+          <div class="reprompt-bar" id="reprompt-bar">
+            <input type="text" id="reprompt-input" placeholder="Click a frame above, type edit (e.g. photo of supermarket checkout)..." />
+            <button class="btn-sec" onclick="runReprompt()">Apply Shot Fix</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;letter-spacing:0.08em;">THUMBNAIL PREVIEW</div>
+          <img id="thumb-img" class="thumb-preview" src="" alt="Thumbnail" style="display:none;" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <span style="font-size:12px;font-weight:800;color:var(--muted);letter-spacing:0.08em;">UPLOAD SEO PACK</span>
+            <button class="btn-sec" style="padding:4px 10px;font-size:11px;" onclick="copyPack()">Copy</button>
+          </div>
+          <div class="pack-box" id="pack-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentMode = 'aroll_clip';
+    let uploadedVideoPath = '';
+    let activeJobId = '';
+    let selectedRepromptShot = '';
+    let pollTimer = null;
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('tab-aroll').classList.toggle('active', mode === 'aroll_clip');
+      document.getElementById('tab-script').classList.toggle('active', mode === 'script_doc');
+      document.getElementById('upload-section').style.display = mode === 'aroll_clip' ? 'block' : 'none';
+      document.getElementById('script-lbl').textContent = mode === 'aroll_clip'
+        ? 'Context Notes / Terms for Whisper (Optional)'
+        : 'Video Script / Draft Narration *';
+    }
+
+    const dz = document.getElementById('dropzone');
+    const fi = document.getElementById('file-input');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault(); dz.classList.remove('drag');
+      if (e.dataTransfer.files.length) uploadFile(e.dataTransfer.files[0]);
+    });
+    fi.addEventListener('change', () => { if (fi.files.length) uploadFile(fi.files[0]); });
+
+    function uploadFile(file) {
+      const bar = document.getElementById('upload-bar');
+      const fill = document.getElementById('upload-fill');
+      const status = document.getElementById('upload-status');
+      bar.style.display = 'block';
+      fill.style.width = '0%';
+      status.textContent = `Uploading ${file.name}...`;
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `/api/upload?filename=${encodeURIComponent(file.name)}`);
+      xhr.setRequestHeader('X-File-Name', encodeURIComponent(file.name));
+      xhr.upload.onprogress = (ev) => {
+        if (ev.lengthComputable) fill.style.width = `${Math.round((ev.loaded / ev.total) * 100)}%`;
+      };
+      xhr.onload = () => {
+        if (xhr.status === 200) {
+          const data = JSON.parse(xhr.responseText);
+          uploadedVideoPath = data.video_path;
+          fill.style.width = '100%';
+          status.innerHTML = `<span style="color:var(--green);font-weight:700;">Ready: ${data.filename} (${(data.size_bytes / 1e6).toFixed(1)} MB)</span>`;
+        } else {
+          status.innerHTML = `<span style="color:var(--red);">Upload failed: ${xhr.responseText}</span>`;
+        }
+      };
+      xhr.send(file);
+    }
+
+    async function submitJob() {
+      const errEl = document.getElementById('form-err');
+      errEl.textContent = '';
+      const title = document.getElementById('in-title').value.trim();
+      if (!title) { errEl.textContent = 'Please enter a video title.'; return; }
+      if (currentMode === 'aroll_clip' && !uploadedVideoPath) {
+        errEl.textContent = 'Please upload a raw video clip first.'; return;
+      }
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/jobs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: currentMode,
+            title,
+            description: document.getElementById('in-desc').value.trim(),
+            script: document.getElementById('in-script').value.trim(),
+            video_path: uploadedVideoPath,
+            format: document.getElementById('in-format').value,
+            style: document.getElementById('in-style').value,
+            export_fb: document.getElementById('in-fb').checked,
+          }),
+        });
+        const job = await res.json();
+        if (!res.ok) { errEl.textContent = job.error || 'Failed to queue job.'; return; }
+        activeJobId = job.job_id;
+        await refreshJobs();
+        renderJob(job);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadHealth() {
+      try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        const llm = d.llm || {};
+        const ks = d.keys || {};
+        const pill = document.getElementById('llm-pill');
+        const active = [];
+        if (llm.gemini) active.push('Gemini');
+        if (llm.groq) active.push('Groq');
+        if (llm.ollama_live) active.push(`Ollama (${llm.ollama_selected || 'live'})`);
+        if (ks.pexels) active.push('Pexels');
+        if (ks.pixabay) active.push('Pixabay');
+        pill.innerHTML = active.length
+          ? `<span class="dot"></span><span>Connected: ${active.join(' + ')}</span>`
+          : `<span class="dot warn"></span><span>Offline Rules (Click Free Keys for Gemini/Pexels)</span>`;
+      } catch {}
+    }
+
+    function toggleKeyDrawer() {
+      const dr = document.getElementById('keys-drawer');
+      dr.style.display = dr.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function saveKeys() {
+      const body = {
+        GEMINI_API_KEY: document.getElementById('key-gemini').value.trim(),
+        PEXELS_API_KEY: document.getElementById('key-pexels').value.trim(),
+        PIXABAY_API_KEY: document.getElementById('key-pixabay').value.trim(),
+      };
+      const r = await fetch('/api/config/keys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const res = await r.json();
+      if (r.ok) {
+        document.getElementById('keys-msg').textContent = `Saved to .env (${(res.configured || []).join(', ') || 'updated'})!`;
+        loadHealth();
+      }
+    }
+
+    async function refreshJobs() {
+      const r = await fetch('/api/jobs');
+      const d = await r.json();
+      const jobs = d.jobs || [];
+      const strip = document.getElementById('jobs-strip');
+      strip.innerHTML = '';
+      if (!activeJobId && jobs.length) activeJobId = jobs[0].job_id;
+      jobs.forEach((j) => {
+        const btn = document.createElement('button');
+        btn.className = 'job-chip' + (j.job_id === activeJobId ? ' active' : '');
+        const dotColor = j.status === 'completed' ? 'var(--green)' : (j.status === 'failed' ? 'var(--red)' : 'var(--gold)');
+        btn.innerHTML = `<span class="dot" style="background:${dotColor};"></span><span>${j.title || j.job_id}</span>`;
+        btn.onclick = () => { activeJobId = j.job_id; refreshJobs(); renderJob(j); };
+        strip.appendChild(btn);
+      });
+      const current = jobs.find((j) => j.job_id === activeJobId);
+      if (current) renderJob(current);
+    }
+
+    function renderJob(j) {
+      document.getElementById('cur-title').textContent = `${j.title || j.job_id} (${j.format || ''} • ${j.style || ''})`;
+      document.getElementById('cur-stage').textContent = j.error ? `Error: ${j.error.split('\n')[0]}` : (j.stage || j.status);
+      document.getElementById('prog-fill').style.width = `${j.progress ?? (j.status === 'completed' ? 100 : 15)}%`;
+      document.getElementById('logs-pre').textContent = (j.logs || []).join('\n');
+
+      const badges = document.getElementById('qa-badges');
+      badges.innerHTML = '';
+      if (j.qa) {
+        const passColor = j.qa.passed ? 'var(--green)' : 'var(--red)';
+        badges.innerHTML = `
+          <span class="pill" style="border-color:${passColor};color:${passColor};">QA ${j.qa.passed ? 'PASSED' : 'ISSUE'}</span>
+          <span class="pill">${j.qa.integrated_lufs ?? '-14'} LUFS</span>
+        `;
+      }
+
+      const pArea = document.getElementById('player-area');
+      const outputs = j.outputs || {};
+      if (j.primary_video) {
+        pArea.style.display = 'grid';
+        const player = document.getElementById('video-player');
+        const vTabs = document.getElementById('video-tabs');
+        vTabs.innerHTML = '';
+        const videoEntries = Object.entries(outputs).filter(([k]) => k.endsWith('.mp4'));
+        if (!player.dataset.job || player.dataset.job !== j.job_id) {
+          player.src = j.primary_video;
+          player.dataset.job = j.job_id;
+        }
+        videoEntries.forEach(([name, url], i) => {
+          const b = document.createElement('button');
+          b.className = 'btn-sec';
+          b.textContent = name.includes('facebook')
+            ? '4:5 FB / IG Feed'
+            : (name.includes('4k') ? '9:16 4K (2160×3840)' : (name.includes('short') ? '9:16 IG / Reels HD' : '16:9 4K UHD Master'));
+          b.onclick = () => { player.src = url; player.play(); };
+          vTabs.appendChild(b);
+        });
+
+        const dl = document.getElementById('dl-links');
+        dl.innerHTML = '';
+        for (const [name, url] of Object.entries(outputs)) {
+          if (name === 'publish_pack.md') continue;
+          const a = document.createElement('a');
+          a.className = 'btn-sec';
+          a.href = url;
+          a.download = `${j.job_id}_${name}`;
+          a.textContent = `Download ${name}`;
+          dl.appendChild(a);
+        }
+
+        const thumbImg = document.getElementById('thumb-img');
+        if (outputs['thumbnail_1280x720.png']) {
+          thumbImg.src = outputs['thumbnail_1280x720.png'];
+          thumbImg.style.display = 'block';
+        } else {
+          thumbImg.style.display = 'none';
+        }
+        document.getElementById('pack-box').textContent = j.publish_pack || 'No publish pack generated yet.';
+
+        const qg = document.getElementById('qa-grid');
+        qg.innerHTML = '';
+        (j.qa_frames || []).forEach((f) => {
+          const d = document.createElement('div');
+          d.className = 'qa-item';
+          d.innerHTML = `<img src="${f.url}" /><div>${f.shot_id}</div>`;
+          d.onclick = () => {
+            selectedRepromptShot = f.shot_id;
+            document.getElementById('reprompt-bar').classList.add('show');
+            document.getElementById('reprompt-input').placeholder = `Edit ${f.shot_id} (e.g. 'photo of supermarket aisle')...`;
+          };
+          qg.appendChild(d);
+        });
+      } else {
+        pArea.style.display = 'none';
+      }
+
+      clearTimeout(pollTimer);
+      if (j.status === 'queued' || j.status === 'running') {
+        pollTimer = setTimeout(async () => {
+          const r = await fetch(`/api/jobs/${encodeURIComponent(j.job_id)}`);
+          if (r.ok) renderJob(await r.json());
+        }, 1800);
+      }
+    }
+
+    async function runReprompt() {
+      const inp = document.getElementById('reprompt-input');
+      if (!activeJobId || !selectedRepromptShot || !inp.value.trim()) return;
+      document.getElementById('cur-stage').textContent = `Updating shot ${selectedRepromptShot}...`;
+      const r = await fetch(`/api/jobs/${encodeURIComponent(activeJobId)}/reprompt`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shot_id: selectedRepromptShot, instruction: inp.value.trim() }),
+      });
+      if (r.ok) {
+        inp.value = '';
+        const updated = await r.json();
+        const player = document.getElementById('video-player');
+        player.dataset.job = '';
+        renderJob(updated);
+      }
+    }
+
+    function copyPack() {
+      navigator.clipboard.writeText(document.getElementById('pack-box').textContent || '');
+    }
+
+    loadHealth();
+    refreshJobs();
+  </script>
+</body>
+</html>
